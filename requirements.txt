@@ -1,0 +1,8 @@
+PySide6>=6.6
+moderngl>=5.10
+numpy
+trimesh
+pillow
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib

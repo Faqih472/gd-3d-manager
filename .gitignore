@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# RAHASIA — jangan pernah di-commit
+credentials.json
+token.json
+client_secret*.json
+*client_secret*.json
+*jangan di share*
+
+# Build
+dist/
+build/
+dist-installer/
+*.rar
+
+# Hasil tes
+tests/out_*.png
+tests/test_model.glb
+tests/ui_main.png
+tests/viewport_qt*.png

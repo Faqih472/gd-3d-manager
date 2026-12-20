@@ -1,0 +1,37 @@
+name: Build installer Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang paket
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Build aplikasi (PyInstaller)
+        run: python -m PyInstaller --noconfirm mahakarya3d.spec
+      - name: Pasang Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\mahakarya3d.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mahakarya3D-Setup
+          path: dist-installer/Mahakarya3D-Setup.exe
+      - name: Rilis (hanya untuk tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-installer/Mahakarya3D-Setup.exe
