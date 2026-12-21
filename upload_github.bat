@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 title Upload Mahakarya3D ke GitHub
 set USER=Faqih472
-set REPO=google-drive-3d-asset-manager
+set REPO=gd-3d-manager
 set DESC=Desktop app untuk kelola aset 3D di Google Drive: pratinjau 3D, integrasi Blender, sinkron realtime.
 
 where git >nul 2>&1
