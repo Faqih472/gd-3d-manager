@@ -1,4 +1,4 @@
-# 🧊 Mahakarya3D
+# 🧊 Mahakarya3D — Google Drive 3D Asset Manager
 
 Gudang aset 3D yang tersimpan di **Google Drive** kamu: lihat, upload, download, dan **pratinjau 3D langsung di aplikasi**, lengkap dengan **integrasi Blender** dan **sinkron realtime** ke Drive selama aplikasi berjalan.
 
