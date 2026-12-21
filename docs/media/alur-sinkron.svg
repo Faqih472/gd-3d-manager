@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 250" width="1240" height="250" font-family="'Segoe UI','Noto Sans',Arial,sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151827"/><stop offset="1" stop-color="#0d0f19"/></linearGradient></defs>
+  <rect width="1240" height="250" rx="18" fill="url(#bg)" stroke="#262b44"/>
+  <text x="620" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#e8eaf1">Kerja di Blender, Google Drive ikut berubah sendiri</text>
+
+  <g font-size="17" text-anchor="middle">
+    <rect x="30" y="78" width="210" height="110" rx="14" fill="#1b1f33" stroke="#ff9a2e" stroke-width="2"/>
+    <circle cx="135" cy="112" r="14" fill="#ff9a2e"/><circle cx="135" cy="112" r="6" fill="#1b1f33"/>
+    <text x="135" y="150" font-weight="700" fill="#e8eaf1">Blender</text>
+    <text x="135" y="172" font-size="14" fill="#9aa3c0">Ctrl+S / auto-save 30 dtk</text>
+
+    <rect x="290" y="78" width="210" height="110" rx="14" fill="#1b1f33" stroke="#3a4066"/>
+    <path d="M377 100 h14 l5 6 h23 v22 h-42 z" fill="#6c7bff"/>
+    <text x="395" y="150" font-weight="700" fill="#e8eaf1">Folder Kerja</text>
+    <text x="395" y="172" font-size="14" fill="#9aa3c0">Documents\Mahakarya3D</text>
+
+    <rect x="550" y="78" width="210" height="110" rx="14" fill="#1b1f33" stroke="#3a4066"/>
+    <path d="M655 98 l15 17 h-9 v13 h-12 v-13 h-9 z" fill="#47d19a"/>
+    <text x="655" y="150" font-weight="700" fill="#e8eaf1">Mahakarya3D</text>
+    <text x="655" y="172" font-size="14" fill="#9aa3c0">kirim otomatis tiap 3 detik</text>
+
+    <rect x="810" y="78" width="190" height="110" rx="14" fill="#1b1f33" stroke="#3a4066"/>
+    <circle cx="893" cy="117" r="11" fill="#4aa3ff"/><circle cx="910" cy="112" r="15" fill="#4aa3ff"/><rect x="882" y="117" width="45" height="12" rx="6" fill="#4aa3ff"/>
+    <text x="905" y="150" font-weight="700" fill="#e8eaf1">Google Drive</text>
+    <text x="905" y="172" font-size="14" fill="#9aa3c0">folder Mahakarya3D</text>
+
+    <rect x="1050" y="78" width="160" height="110" rx="14" fill="#1b1f33" stroke="#3a4066"/>
+    <path d="M1130 96 l18 9 v18 l-18 9 l-18 -9 v-18 z" fill="#b88cff"/>
+    <text x="1130" y="150" font-weight="700" fill="#e8eaf1">Aplikasi</text>
+    <text x="1130" y="172" font-size="14" fill="#9aa3c0">daftar &amp; pratinjau 3D</text>
+  </g>
+
+  <g stroke="#ff9a2e" stroke-width="3">
+    <line x1="244" y1="133" x2="274" y2="133"/><line x1="504" y1="133" x2="534" y2="133"/>
+    <line x1="764" y1="133" x2="794" y2="133"/><line x1="1004" y1="133" x2="1034" y2="133"/>
+  </g>
+  <g fill="#ff9a2e">
+    <polygon points="286,133 272,125 272,141"/><polygon points="546,133 532,125 532,141"/>
+    <polygon points="806,133 792,125 792,141"/><polygon points="1046,133 1032,125 1032,141"/>
+  </g>
+  <text x="620" y="228" text-anchor="middle" font-size="15" fill="#9aa3c0">Tanpa upload manual. Daftar file di aplikasi menyegar sendiri saat ada perubahan.</text>
+</svg>

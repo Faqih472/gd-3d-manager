@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QUrl, Qt, QTimer
-from PySide6.QtGui import QAction, QBrush, QColor, QDesktopServices
+from PySide6.QtGui import QAction, QBrush, QColor, QDesktopServices, QPalette
 from PySide6.QtWidgets import (
     QCheckBox, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu,
     QMessageBox, QPushButton, QSizePolicy, QSplitter, QStackedWidget, QToolBar, QToolButton, QTreeWidget,
@@ -228,6 +228,10 @@ class MainWindow(QMainWindow):
         ml = QVBoxLayout(mid)
         ml.setContentsMargins(0, 0, 0, 0)
         self.crumbs = QLabel("")
+        pal = self.crumbs.palette()
+        pal.setColor(QPalette.Link, QColor("#9aa8ff"))
+        pal.setColor(QPalette.LinkVisited, QColor("#9aa8ff"))
+        self.crumbs.setPalette(pal)
         self.crumbs.setObjectName("crumbs")
         self.crumbs.linkActivated.connect(self._crumb_clicked)
         self.table = FileTable()

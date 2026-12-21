@@ -72,7 +72,7 @@ class Viewport(QOpenGLWidget):
         else:
             txt = (f"<b>{m.name}</b><br>{m.n_verts:,} vertex · {m.n_tris:,} segitiga · "
                    f"{m.n_textures} tekstur")
-            if m.n_textures == 0:
+            if any(part.has_uv and part.texture is None for part in m.parts):
                 txt += "<br><span style='color:#ffb454'>Tekstur belum termuat → klik tombol <b>Load Texture</b></span>"
             self.hud.setText(txt)
         self.hud.adjustSize()

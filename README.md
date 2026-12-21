@@ -1,59 +1,126 @@
-# 🧊 Mahakarya3D — Google Drive 3D Asset Manager
+<p align="center">
+  <img src="docs/media/banner.png" alt="Mahakarya3D — Google Drive 3D Asset Manager" width="100%">
+</p>
 
-Gudang aset 3D yang tersimpan di **Google Drive** kamu: lihat, upload, download, dan **pratinjau 3D langsung di aplikasi**, lengkap dengan **integrasi Blender** dan **sinkron realtime** ke Drive selama aplikasi berjalan.
+<p align="center">
+  <b>Kelola, pratinjau, dan edit aset 3D di Google Drive — semuanya dari satu aplikasi.</b>
+</p>
 
-> Aplikasi desktop Windows · Python · PySide6 + OpenGL
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/⬇_Download-Mahakarya3D--Setup.exe-ff9a2e?style=for-the-badge" alt="Download"></a>
+</p>
 
-## Fitur
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Qt-PySide6-41cd52?logo=qt&logoColor=white" alt="PySide6">
+  <img src="https://img.shields.io/badge/Blender-4.x-f5792a?logo=blender&logoColor=white" alt="Blender">
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
+</p>
 
-- **Google Drive penuh**: login Google, jelajah folder, upload file/folder (drag & drop), download, ganti nama, hapus ke Sampah, pencarian.
-- **Pratinjau 3D**: `.glb .gltf .obj .stl .ply` langsung; `.blend .fbx .dae` lewat Blender. Kontrol ala Blender + terbang WASD.
-- **Load Texture manual**: kalau tekstur tidak termuat, klik **🖼 Load Texture** dan pilih gambarnya.
-- **Mulai Blender**: tombol **🟠 Mulai Blender** membuka Blender langsung. Menu panah: *Project baru*, *Buka project dari workspace*, *Edit file .blend yang dipilih*.
-- **Sinkron realtime**: folder kerja `Documents\Mahakarya3D` ⇄ folder `Mahakarya3D` di Drive. Simpan di Blender (Ctrl+S) atau tunggu auto-save 30 detik, file otomatis terkirim ke Drive. Daftar Drive di aplikasi juga ikut diperbarui otomatis.
-- **Sembunyikan folder**: klik kanan folder (di pohon kiri atau daftar) → *Sembunyikan folder*. Centang **Tampilkan folder tersembunyi** untuk melihatnya lagi.
-- **Installer**: `Mahakarya3D-Setup.exe`, tanpa perlu menjalankan `run.bat`.
+<p align="center">
+  <img src="docs/media/hero.png" alt="Tampilan aplikasi Mahakarya3D" width="92%">
+</p>
+<p align="center"><sub>Semua gambar & GIF di halaman ini direkam dari aplikasi asli (dengan data contoh).</sub></p>
 
-## Pasang (pengguna)
+---
 
-1. Buka halaman **[Releases](../../releases)** dan unduh `Mahakarya3D-Setup.exe`.
-2. Jalankan installer, lalu buka **Mahakarya3D** dari Start Menu.
-3. Pasang [Blender](https://www.blender.org/download/) bila ingin pratinjau `.blend` dan tombol Mulai Blender. Lokasi `blender.exe` dideteksi otomatis; kalau tidak ketemu, aplikasi akan memintamu memilihnya sekali saja.
-4. Login Google (lihat bagian berikut).
+## ✨ Fitur
 
-## Setup Google Drive (sekali saja)
+### 🧊 Pratinjau 3D langsung dari Drive
+Klik file, modelnya langsung tampil. Tidak perlu download dan buka Blender dulu.
+`.glb` `.gltf` `.obj` `.stl` `.ply` langsung · `.blend` `.fbx` `.dae` lewat Blender.
 
-Aplikasi memakai akun Google milikmu sendiri, jadi kamu perlu membuat kredensial OAuth gratis:
+<p align="center"><img src="docs/media/preview-3d.gif" alt="Pratinjau 3D" width="560"></p>
 
-1. Buka <https://console.cloud.google.com/> dan buat **project** baru.
-2. **APIs & Services → Library** → cari **Google Drive API** → **Enable**.
-3. **APIs & Services → OAuth consent screen** → pilih *External* → isi nama aplikasi dan email → pada **Test users** tambahkan email Google yang akan dipakai.
-4. **APIs & Services → Credentials → Create credentials → OAuth client ID** → tipe **Desktop app** → **Download JSON**.
-5. Di aplikasi, klik **1. Pilih file credentials.json**, pilih file tadi, lalu **2. Masuk dengan Google**. Browser terbuka, izinkan akses.
+---
 
-Tips:
-- Taruh file JSON itu bernama `credentials.json` di samping `Mahakarya3D.exe` dan aplikasi akan memasangnya otomatis.
-- Jika login diminta ulang tiap 7 hari, ubah status consent screen dari *Testing* ke *In production*.
-- **Jangan pernah** meng-commit `credentials.json` / `client_secret*.json` / `token.json` (sudah diabaikan `.gitignore`).
+### 🟠 Mulai Blender + sinkron realtime ke Google Drive
+Satu klik buka Blender. Setiap **Ctrl+S** (atau auto-save 30 detik), file otomatis terkirim ke Drive.
+Tidak ada upload manual.
 
-## Cara pakai Blender
+<p align="center"><img src="docs/media/blender-sync.gif" alt="Blender sinkron realtime ke Google Drive" width="900"></p>
 
-| Aksi | Hasil |
+<p align="center"><img src="docs/media/alur-sinkron.svg" alt="Alur sinkron" width="900"></p>
+
+| Tombol | Fungsi |
 |---|---|
-| **🟠 Mulai Blender** | Membuka Blender dengan auto-save aktif |
-| Menu ▾ → **Project baru…** | Membuat `Documents\Mahakarya3D\<nama>\<nama>.blend`, langsung terbuka di Blender |
-| Menu ▾ → **Edit file .blend yang dipilih** | Mengunduh file dari Drive ke folder kerja lalu membukanya; hasil simpan memperbarui file yang sama di Drive |
-| **📂 Folder Kerja** | Membuka folder kerja di Explorer |
+| 🟠 **Mulai Blender** | Buka Blender dengan auto-save aktif |
+| ▾ **Project baru…** | Buat `Documents\Mahakarya3D\<nama>\<nama>.blend` lalu langsung terbuka |
+| ▾ **Edit file .blend yang dipilih** | Unduh dari Drive, buka di Blender, hasil simpan memperbarui file yang sama |
+| 📂 **Folder Kerja** | Buka folder kerja di Explorer |
 
-Auto-save bisa dimatikan di **⚙ Pengaturan**. Saat Blender ditutup, sisa perubahan langsung dikirim.
+---
 
-## Kontrol viewer 3D
+### 🖼 Load Texture
+Tekstur tidak ikut termuat? Muncul petunjuk oranye dan tombol **Load Texture** selalu siap. Pilih gambarnya, langsung terpasang.
 
-Klik kiri putar · Shift+klik geser · Scroll zoom · **F** fokus · **W A S D** terbang · **E/Q** naik-turun · klik kanan tahan: lihat sekeliling · **Shift** ngebut.
+<p align="center"><img src="docs/media/load-texture.gif" alt="Load Texture" width="640"></p>
 
-## Menjalankan dari source (developer)
+> Pilih beberapa gambar sekaligus: dicocokkan ke material lewat nama (`kayu.png` → material `kayu`).
+> Pilih satu gambar: dipasang ke semua bagian yang belum bertekstur.
 
-Butuh Python 3.12.
+---
+
+### 🙈 Sembunyikan folder yang tidak terpakai
+Klik kanan folder → **Sembunyikan**. Hilang dari pohon dan daftar. Mau lihat lagi? Centang **Tampilkan folder tersembunyi**.
+
+<p align="center"><img src="docs/media/hide-folder.gif" alt="Sembunyikan folder" width="560"></p>
+
+---
+
+### Dan lainnya
+⬆ Upload file / folder (drag & drop) · ⬇ Download · 🔍 Cari di Drive · ✏ Ganti nama · 🗑 Hapus ke Sampah · 🟢 Indikator online · 🔄 Daftar Drive menyegar sendiri
+
+## 🚀 Mulai dalam 3 langkah
+
+1. **Unduh** [`Mahakarya3D-Setup.exe`](../../releases/latest) lalu install.
+2. **Pasang Blender** dari [blender.org](https://www.blender.org/download/) (kalau mau pratinjau `.blend` dan tombol Mulai Blender). Lokasi `blender.exe` dicari otomatis; kalau tidak ketemu, aplikasi minta kamu memilihnya sekali saja.
+3. **Login Google** (setup sekali, lihat di bawah). Selesai: folder kerja dan folder Drive `Mahakarya3D` dibuat otomatis.
+
+<details>
+<summary><b>🔑 Setup Google Drive (sekali saja, ±5 menit)</b></summary>
+
+<br>
+
+<img src="docs/media/login.png" alt="Halaman login" width="460" align="right">
+
+1. Buka [Google Cloud Console](https://console.cloud.google.com/) → buat **project** baru.
+2. **APIs & Services → Library** → cari **Google Drive API** → **Enable**.
+3. **OAuth consent screen** → *External* → isi nama & email → tambahkan emailmu di **Test users**.
+4. **Credentials → Create credentials → OAuth client ID** → tipe **Desktop app** → **Download JSON**.
+5. Di aplikasi klik **Pilih file credentials.json** → **Masuk dengan Google** → izinkan di browser.
+
+**Tips**
+- Simpan file itu sebagai `credentials.json` di samping `Mahakarya3D.exe`: dipasang otomatis.
+- Diminta login ulang tiap 7 hari? Ubah status consent screen dari *Testing* ke *In production*.
+- ⚠ **Jangan pernah** upload `credentials.json` / `client_secret*.json` / `token.json` ke GitHub (sudah diblokir `.gitignore`).
+
+<br clear="right">
+</details>
+
+<details>
+<summary><b>🎮 Kontrol viewer 3D</b></summary>
+
+<br>
+
+| Aksi | Kontrol |
+|---|---|
+| Putar | Klik kiri + geser |
+| Geser | Shift + klik kiri |
+| Zoom | Scroll |
+| Fokus ke model | **F** |
+| Terbang | **W A S D** · naik/turun **E / Q** · **Shift** ngebut |
+| Lihat sekeliling | Klik kanan tahan |
+
+</details>
+
+<details>
+<summary><b>🛠 Untuk developer</b></summary>
+
+<br>
+
+**Jalankan dari source** (Python 3.12)
 
 ```bash
 python -m venv .venv
@@ -62,7 +129,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Tes (tanpa layar & tanpa OpenGL):
+**Tes otomatis** (tanpa layar dan tanpa OpenGL)
 
 ```bash
 set MAHAKARYA_NO_GL=1
@@ -72,31 +139,36 @@ python tests/test_ui_headless.py
 python tests/test_drive_mock.py
 ```
 
-## Membuat installer sendiri
+**Bikin installer sendiri**
+- Otomatis di GitHub: `git tag v1.1.0` → `git push origin v1.1.0`. GitHub Actions membuat `Mahakarya3D-Setup.exe` di tab Releases.
+- Di PC sendiri: jalankan `build_installer.bat` (butuh Python 3.12 + [Inno Setup 6](https://jrsoftware.org/isdl.php)).
 
-- **Otomatis di GitHub**: `git tag v1.1.0` lalu `git push origin v1.1.0`. GitHub Actions membuat `Mahakarya3D-Setup.exe` dan melampirkannya di Releases.
-- **Di PC sendiri**: jalankan `build_installer.bat` (butuh Python 3.12 dan [Inno Setup 6](https://jrsoftware.org/isdl.php)). Hasil: `dist-installer\Mahakarya3D-Setup.exe`. Jika `credentials.json` ada di folder proyek, file itu ikut dibundel ke installer lokalmu (jangan dibagikan ke orang lain).
+**Rekam ulang gambar/GIF README** (butuh layar ≥ 1600×1000)
 
-## Struktur proyek
+```bash
+python tools/make_docs_media.py
+python tools/make_banner.py
+```
+
+**Struktur proyek**
 
 ```
-main.py                 titik masuk aplikasi
+main.py                    titik masuk
 app/
-  ui.py                 jendela utama (Drive, folder, Blender, sinkron)
-  drive.py              klien Google Drive + cache
-  sync.py               sinkron folder kerja -> Drive
-  loader.py             pemuat model 3D + konversi Blender + Load Texture
-  viewport.py renderer.py camera.py   viewer 3D (OpenGL)
-  widgets.py theme.py bg.py config.py
+  ui.py                    jendela utama (Drive, folder, Blender, sinkron)
+  drive.py  sync.py        klien Google Drive · sinkron folder kerja → Drive
+  loader.py                pemuat model 3D, konversi Blender, Load Texture
+  viewport.py renderer.py camera.py     viewer 3D (OpenGL)
 scripts/
-  blender_to_glb.py     konversi .blend/.fbx/.dae -> .glb (dalam Blender)
-  blender_live.py       project baru + auto-save (dalam Blender)
-installer/mahakarya3d.iss   skrip Inno Setup
-mahakarya3d.spec        konfigurasi PyInstaller
-.github/workflows/build.yml build installer otomatis
-tests/                  tes otomatis
+  blender_to_glb.py        .blend/.fbx/.dae → .glb (dijalankan di dalam Blender)
+  blender_live.py          project baru + auto-save (dijalankan di dalam Blender)
+installer/mahakarya3d.iss  skrip Inno Setup
+.github/workflows/         build installer otomatis
+tools/  tests/  docs/media/
 ```
 
-## Lisensi
+</details>
 
-[MIT](LICENSE)
+## 📄 Lisensi
+
+[MIT](LICENSE) © Faqih472
