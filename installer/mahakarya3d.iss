@@ -1,6 +1,6 @@
 ; Inno Setup — membuat Mahakarya3D-Setup.exe dari hasil PyInstaller (dist\Mahakarya3D)
 #define AppName "Mahakarya3D"
-#define AppVersion "1.1.0"
+#define AppVersion "1.1.1"
 #define AppExe "Mahakarya3D.exe"
 
 [Setup]
@@ -22,7 +22,6 @@ WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
-Name: "indonesian"; MessagesFile: "compiler:Languages\Indonesian.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
